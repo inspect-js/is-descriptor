@@ -54,6 +54,7 @@
 		"(https://github.com/wtgtybhertgeghgtwtg)"
 	],
 	"dependencies": {
+		"get-proto": "^1.0.1",
 		"gopd": "^1.2.0",
 		"hasown": "^2.0.4",
 		"is-accessor-descriptor": "^3.0.6",

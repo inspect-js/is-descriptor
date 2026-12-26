@@ -1,5 +1,6 @@
 'use strict';
 
+var getProto = require('get-proto');
 var gOPD = require('gopd');
 var hasOwn = require('hasown');
 var isDataDescriptor = require('is-data-descriptor');
@@ -10,14 +11,20 @@ function isObject(val) {
 }
 
 /*
- * Reads `obj.constructor.prototype` defensively. Returns null if any link
- * in the chain is missing or throws (Object.create(null), a constructor
- * getter that throws, a non-function constructor, etc.).
+ * Ordinary prototype chains are finite, but a Proxy's `getPrototypeOf` trap
+ * can produce an endless one, so the walk has to stop somewhere.
  */
-function getProtoOfCtor(obj) {
+var MAX_DEPTH = 1e4;
+
+/*
+ * Returns null if the prototype can not be determined (a `getPrototypeOf` trap
+ * or a `constructor` getter that throws, a missing constructor, etc.).
+ * `constructor.prototype` is only a guess at the real prototype, so it is only
+ * used in engines that provide no way to get the real one.
+ */
+function getPrototype(obj) {
 	try {
-		var ctor = obj.constructor;
-		return ctor && ctor.prototype;
+		return getProto ? getProto(obj) : obj.constructor.prototype;
 	} catch (e) {
 		return null;
 	}
@@ -30,29 +37,23 @@ module.exports = function isDescriptor(obj, key, checkProto) {
 
 	var desc;
 	if (arguments.length > 1) {
-		if (gOPD) {
-			desc = gOPD(obj, key);
-			if (desc) {
-				return isDescriptor(desc);
+		var current = obj;
+		for (var depth = 0; current && depth < MAX_DEPTH; depth += 1) {
+			if (gOPD) {
+				desc = gOPD(current, key);
+				if (desc) {
+					return isDescriptor(desc);
+				}
+			} else if (hasOwn(current, key)) {
+				return true;
 			}
 
 			if (checkProto === false) {
 				return false;
 			}
 
-			var proto = getProtoOfCtor(obj);
-			return !!proto && isDescriptor(gOPD(proto, key));
-		}
-
-		if (hasOwn(obj, key)) {
-			return true;
-		}
-
-		if (checkProto !== false) {
-			var proto2 = getProtoOfCtor(obj);
-			if (proto2) {
-				return hasOwn(proto2, key);
-			}
+			var proto = getPrototype(current);
+			current = proto === current ? null : proto;
 		}
 
 		return false;

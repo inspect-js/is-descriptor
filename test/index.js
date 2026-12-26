@@ -187,4 +187,84 @@ test('isDescriptor', function (t) {
 
 		st.end();
 	});
+
+	t.test('inherited properties', function (st) {
+		function Parent() {}
+		Parent.prototype.x = 1;
+		function Child() {}
+		Child.prototype = Object.create(Parent.prototype, {
+			constructor: { value: Child }
+		});
+		Object.defineProperty(Parent.prototype, 'y', { get: noop });
+
+		var child = new Child();
+		st.equal(isDescriptor(child, 'x'), true, 'a data property on a grandparent prototype is a descriptor');
+		st.equal(isDescriptor(child, 'y'), true, 'an accessor property on a grandparent prototype is a descriptor');
+		st.equal(isDescriptor(child, 'x', false), false, 'checkProto:false skips the entire prototype chain');
+		st.equal(isDescriptor(child, 'missing'), false, 'a property missing from the entire chain is not a descriptor');
+
+		st.equal(isDescriptor(Object.create({ x: 1 }), 'x'), true, 'a property inherited via Object.create is a descriptor');
+		st.equal(isDescriptor([], 'hasOwnProperty'), true, 'an array inherits from Object.prototype');
+
+		st.equal(
+			isDescriptor({ constructor: Parent }, 'x'),
+			false,
+			'a property on an unrelated constructor.prototype is not a descriptor'
+		);
+
+		st.end();
+	});
+
+	t.test('hostile prototype chains', { skip: typeof Proxy !== 'function' }, function (st) {
+		var throwing = new Proxy({}, {
+			getPrototypeOf: function () { throw new Error('getPrototypeOf'); }
+		});
+		st.equal(isDescriptor(throwing, 'x'), false, 'a throwing getPrototypeOf trap returns false');
+
+		var cyclic = new Proxy({}, {
+			getPrototypeOf: function () { return cyclic; }
+		});
+		st.equal(isDescriptor(cyclic, 'x'), false, 'a proxy that is its own prototype terminates');
+
+		var handler = {
+			getPrototypeOf: function () { return new Proxy({}, handler); }
+		};
+		st.equal(isDescriptor(new Proxy({}, handler), 'x'), false, 'an endless prototype chain terminates');
+
+		st.end();
+	});
+
+	t.test('engines lacking getOwnPropertyDescriptor and getPrototypeOf', function (st) {
+		var indexPath = require.resolve('../');
+		var paths = [require.resolve('gopd'), require.resolve('get-proto')];
+		var originals = [];
+		for (var i = 0; i < paths.length; i += 1) {
+			require(paths[i]); // eslint-disable-line global-require
+			originals[i] = require.cache[paths[i]].exports;
+			require.cache[paths[i]].exports = null;
+		}
+		delete require.cache[indexPath];
+		var fallback;
+		try {
+			fallback = require('../'); // eslint-disable-line global-require
+		} finally {
+			for (var j = 0; j < paths.length; j += 1) {
+				require.cache[paths[j]].exports = originals[j];
+			}
+			delete require.cache[indexPath];
+		}
+
+		function Foo() {}
+		Foo.prototype.x = 1;
+		var obj = new Foo();
+		obj.own = 1;
+
+		st.equal(fallback(obj, 'own'), true, 'an own property is a descriptor');
+		st.equal(fallback(obj, 'x'), true, 'a property on the constructor.prototype is a descriptor');
+		st.equal(fallback(obj, 'x', false), false, 'checkProto:false skips the prototype lookup');
+		st.equal(fallback(obj, 'missing'), false, 'a missing property is not a descriptor');
+		st.equal(fallback({ constructor: null }, 'x'), false, 'a missing constructor returns false');
+
+		st.end();
+	});
 });

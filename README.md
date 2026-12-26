@@ -36,6 +36,16 @@ assert.equal(isDescriptor(obj, 'bar'), true);
 assert.equal(isDescriptor(obj, 'baz'), true);
 ```
 
+Inherited properties, from anywhere on the prototype chain, are included. Pass `false` as the third argument to only check own properties.
+
+```js
+const parent = { foo: 'abc' };
+const child = Object.create(parent);
+
+assert.equal(isDescriptor(child, 'foo'), true);
+assert.equal(isDescriptor(child, 'foo', false), false);
+```
+
 ## Examples
 
 ### value type
