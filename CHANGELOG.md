@@ -5,15 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.1.3](https://github.com/inspect-js/is-descriptor/compare/v3.1.2...v3.1.3) - 2026-12-26
+
+### Commits
+
+- [Fix] walk the actual prototype chain, instead of `constructor.prototype` [`721166e`](https://github.com/inspect-js/is-descriptor/commit/721166e04a1725d9768ae7cb2002a755d1ce8002)
+- [actions] update workflows [`527da7a`](https://github.com/inspect-js/is-descriptor/commit/527da7a65f4bca7c4b73f201001a0c94ec5e629c)
+- [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`,` evalmd`, `npmignore`, `tape` [`a7ad525`](https://github.com/inspect-js/is-descriptor/commit/a7ad52530191a7bd5b894c8efe0ca7e434141e83)
+- [Dev Deps] update `eslint`, `@ljharb/eslint-config`; migrate to flat config [`ad54c1e`](https://github.com/inspect-js/is-descriptor/commit/ad54c1eabd573230a06c3d5ff941e48cf4312e00)
+- [Deps] update `auto-changelog`, `eslint`, `evalmd`, `tape` [`2c620f6`](https://github.com/inspect-js/is-descriptor/commit/2c620f65c17747e60654d68206e6c203b12bd2ec)
+- [Dev Deps] update `eslint`, `safe-publish-latest`, `tape` [`48ee0fc`](https://github.com/inspect-js/is-descriptor/commit/48ee0fc8362b46793e70c3bda02cdc243e1007cc)
+- [Deps] update `hasown`, `is-accessor-descriptor` [`ccd9e69`](https://github.com/inspect-js/is-descriptor/commit/ccd9e690b3d548015a257ba78c137533b0e84d12)
+- [Dev Deps] update `eslint` [`e4c258c`](https://github.com/inspect-js/is-descriptor/commit/e4c258ce1c5b9f7b0d224c1b71be3bba3e7fc7fc)
+- [meta] avoid publishing .gitattributes [`8e45932`](https://github.com/inspect-js/is-descriptor/commit/8e459321a529d2671665d7da08b7847c6ad64dd5)
+- [Tests] fix an incorrect expectation [`7e77aeb`](https://github.com/inspect-js/is-descriptor/commit/7e77aeb9dc9fb2f14c5dd63ae4c357d58080149d)
+
 ## [v3.1.2](https://github.com/inspect-js/is-descriptor/compare/v3.1.1...v3.1.2) - 2026-05-11
 
 ### Commits
 
-- [actions] update workflows [`5cf1cde`](https://github.com/inspect-js/is-descriptor/commit/5cf1cdec27b106d32d60d855444e3e7ca305e8de)
-- Merge tags 'v0.1.8' and 'v1.0.4' [`f7b2d86`](https://github.com/inspect-js/is-descriptor/commit/f7b2d86ed90310f9a9bd818b8145be9058be083a)
 - [Fix] correct typo, return strict boolean, isolate throwing accessors [`c1d7d88`](https://github.com/inspect-js/is-descriptor/commit/c1d7d88246a8aec0806288f75a63753ee58bc9a6)
 - [Fix] isolate throwing accessors (c1d7d88246a8aec0806288f75a63753ee58bc9a6) [`40a7b8e`](https://github.com/inspect-js/is-descriptor/commit/40a7b8ec7371e9b5a2287bcc37a51654fad90279)
 - [Fix] isolate throwing accessors (c1d7d88246a8aec0806288f75a63753ee58bc9a6) [`e4ba7b3`](https://github.com/inspect-js/is-descriptor/commit/e4ba7b3795e862ef60d4f384c6aa254139b5a418)
+- [actions] update workflows [`5cf1cde`](https://github.com/inspect-js/is-descriptor/commit/5cf1cdec27b106d32d60d855444e3e7ca305e8de)
 - [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`, `npmignore`, `tape` [`5b67a8a`](https://github.com/inspect-js/is-descriptor/commit/5b67a8a915c592d1dde5784eb22cd9d95a292127)
 - [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`, `npmignore`, `tape` [`f5e3551`](https://github.com/inspect-js/is-descriptor/commit/f5e3551c3441b8dea7a89a7e35dad3357d3b7a76)
 - [Dev Deps] update `@ljharb/eslint-config`, `auto-changelog`, `eslint`, `npmignore`, `tape` [`780d006`](https://github.com/inspect-js/is-descriptor/commit/780d006f2b39edab5d3a68980fd1bb81e863ad29)
@@ -25,19 +39,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [readme] replace runkit CI badge with shields.io check-runs badge [`ca677db`](https://github.com/inspect-js/is-descriptor/commit/ca677dbf84fa872e66d9fe6d9975f29128c215f1)
 - [readme] replace runkit CI badge with shields.io check-runs badge [`f6bc133`](https://github.com/inspect-js/is-descriptor/commit/f6bc133528727c1c942bc6ce98c45e840bfc641e)
 - [readme] replace runkit CI badge with shields.io check-runs badge [`fa74f6e`](https://github.com/inspect-js/is-descriptor/commit/fa74f6e822c0f8517d9e003e10cda212533cdab1)
+- Merge tags 'v0.1.8' and 'v1.0.4' [`f7b2d86`](https://github.com/inspect-js/is-descriptor/commit/f7b2d86ed90310f9a9bd818b8145be9058be083a)
 
 ## [v3.1.1](https://github.com/inspect-js/is-descriptor/compare/v3.1.0...v3.1.1) - 2023-10-27
 
 ### Commits
 
-- [Fix] require fully completed property descriptor; use `gopd` and `hasown` [`d32fc37`](https://github.com/inspect-js/is-descriptor/commit/d32fc3743504a3d72815d820d45a60a6f70eb8bd)
-- Merge tag `v0.1.7`, `v1.0.3`` [`596c888`](https://github.com/inspect-js/is-descriptor/commit/596c888a558420697a396947cd24d0edd42e19ef)
 - [eslint] actually use eslint [`8bcf028`](https://github.com/inspect-js/is-descriptor/commit/8bcf0288c53c80297e6109f7632dab9b7b7fb5c5)
 - [meta] update package.json, gitignore from main [`544cdfe`](https://github.com/inspect-js/is-descriptor/commit/544cdfe60f5a4db8aa1b02de93b326271fa82ec1)
 - [readme] update readme from main [`1130f79`](https://github.com/inspect-js/is-descriptor/commit/1130f79112bd1d36ca5b0806a4ad14ae9427e0e9)
 - [Tests] switch to tape [`3f8f094`](https://github.com/inspect-js/is-descriptor/commit/3f8f0947049e4f2d631f88f0374e2b4a4e058577)
 - [Docs] remove verb [`92ee1bf`](https://github.com/inspect-js/is-descriptor/commit/92ee1bfcc56ba2cd30503c87af8e8cd795fdca51)
 - [Tests] migrate from travis to github actions [`8da3a3c`](https://github.com/inspect-js/is-descriptor/commit/8da3a3c38d50b4e9e18865efd25c6d35f98852b6)
+- [Fix] require fully completed property descriptor; use `gopd` and `hasown` [`d32fc37`](https://github.com/inspect-js/is-descriptor/commit/d32fc3743504a3d72815d820d45a60a6f70eb8bd)
 - [Fix] a descriptor with `set` and not `get` is still an accessor descriptor [`269fb53`](https://github.com/inspect-js/is-descriptor/commit/269fb5374659a8c07aac88993b13d94197e9cbed)
 - [patch] switch from `files` to `exports` [`41b2d61`](https://github.com/inspect-js/is-descriptor/commit/41b2d6152438119120b8d24ff98ebfb79cb19007)
 - [Fix] allow any non-primitive; arrays and functions are objects too [`9fd1ac8`](https://github.com/inspect-js/is-descriptor/commit/9fd1ac80cd42600510dc76de74da9a3834c4358d)
@@ -46,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Tests] fix incorrect test [`5f4b0e1`](https://github.com/inspect-js/is-descriptor/commit/5f4b0e14412e36d1ddba37ce099c097bfade1dc0)
 - v0.x line: v1 and v0 are the same, so, branch v0 from 1.x [`91be723`](https://github.com/inspect-js/is-descriptor/commit/91be72399c3066950d2414a6d2f091e1074625cd)
 - [Tests] make a test dir [`9eaa17c`](https://github.com/inspect-js/is-descriptor/commit/9eaa17c3cbcd545d9409ab8d83dcd8bd0c42e739)
+- Merge tag `v0.1.7`, `v1.0.3`` [`596c888`](https://github.com/inspect-js/is-descriptor/commit/596c888a558420697a396947cd24d0edd42e19ef)
 
 ## [v3.1.0](https://github.com/inspect-js/is-descriptor/compare/v3.0.0...v3.1.0) - 2023-05-01
 
